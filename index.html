@@ -298,6 +298,30 @@
     .reveal, .reveal-stagger > *{opacity:1;transform:none;}
     .id-card{opacity:1;transform:none;}
   }
+
+  /* 3D portfolio enhancement */
+  body{background:radial-gradient(ellipse at 10% 10%,#e5dcff 0,transparent 45%),radial-gradient(ellipse at 95% 35%,#eae3ff 0,transparent 40%),var(--cream);}
+  .hero-grid,.project-grid{perspective:1200px;}
+  .id-card{min-height:480px;opacity:1;animation:none;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s;justify-content:space-between;gap:16px;background:radial-gradient(circle at 50% 40%,#9678ff,#4b2e92 65%,#28164f);}
+  .id-card .status-chip{position:relative;top:auto;left:auto;align-self:flex-start;z-index:2;}
+  .portrait-stage{position:relative;display:grid;place-items:center;min-height:310px;isolation:isolate;}
+  .portrait-orbit{position:absolute;width:90%;aspect-ratio:1;border:1px solid #ffffff55;border-radius:50%;transform:rotateX(48deg) rotate(-25deg);box-shadow:0 0 45px #c9b6ff55;}
+  .portrait-frame{position:relative;width:min(74%,280px);aspect-ratio:1;border-radius:36% 36% 28% 28%;padding:7px;background:linear-gradient(145deg,#fff9,#bba5ff55);box-shadow:0 24px 48px #180b4866;overflow:hidden;display:grid;place-items:center;}
+  .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;}
+  .portrait-fallback{font:italic 80px var(--display);color:white;}
+  [hidden]{display:none!important;}
+  .float-tech{position:absolute;z-index:2;padding:9px 12px;border:1px solid #ffffff66;border-radius:12px;background:#ffffffed;color:var(--purple-deep);font:600 12px var(--mono);box-shadow:0 12px 24px #1e104844;animation:float 5s ease-in-out infinite;}
+  .tech-one{left:0;top:15%;}.tech-two{right:0;top:25%;animation-delay:-1s;}.tech-three{left:0;bottom:12%;animation-delay:-2s;}.tech-four{right:0;bottom:5%;animation-delay:-3s;}
+  .project-card{background:linear-gradient(145deg,#fff,#f4efff);box-shadow:0 12px 28px #4b2e9210;}
+  .project-grid.in-view>.project-card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 24px 45px #4b2e9226;}
+  .skills-panel,.side-card{box-shadow:0 14px 36px #4b2e9210;background:linear-gradient(145deg,#fff,#f6f2ff);}
+  .menu-toggle{display:none;border:1px solid var(--line);border-radius:999px;padding:9px 12px;background:white;color:var(--purple-deep);font:600 13px var(--body);cursor:pointer;}
+  :focus-visible{outline:3px solid var(--purple-bright);outline-offset:4px;}
+  section[id],header[id]{scroll-margin-top:100px;}
+  @media(max-width:860px){.navbar{margin:12px 12px 0;top:8px;flex-wrap:wrap;border-radius:22px;}.menu-toggle{display:block;margin-left:auto;}.nav-links.open{display:flex;order:4;width:100%;flex-wrap:wrap;gap:14px;padding:12px;}}
+  @media(max-width:480px){.wrap{padding:0 18px;}.hero{padding-top:48px;}.hero-grid{gap:30px;}.id-card{padding:18px;min-height:390px;}.portrait-stage{min-height:250px;}.float-tech{font-size:10px;padding:7px;}.role-pill{flex-wrap:wrap;border-radius:18px;gap:8px;}.navbar .btn{font-size:12px;padding:9px;}.brand{font-size:16px;}.edu-row{grid-template-columns:1fr;gap:6px;}.skills-panel,.contact-panel{padding:22px;}.skill-pill{padding:12px;}.skill-tag{font-size:10px;}}
+  @media(prefers-reduced-motion:reduce){.id-card,.project-grid.in-view>.project-card:hover{transform:none!important;}.float-tech{animation:none;}}
+
 </style>
 </head>
 <body>
@@ -310,7 +334,8 @@
 
 <nav class="navbar" id="navbar">
   <div class="brand">Thakor <em>Gopi</em></div>
-  <div class="nav-links">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav-links" id="nav-links">
     <a href="#home">Home</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
@@ -336,15 +361,19 @@
       <p class="hero-summary">Motivated, detail-oriented frontend developer with a background in digital marketing. I like turning messy requirements into clean, responsive interfaces — and I read the market as closely as I read the console.</p>
 
       <div class="hero-links">
-        <a class="pill-link" href="thakorgopi1411@gmail.com">✉ Email me</a>
-        <a class="pill-link outline" href="www.linkedin.com/in/gopi-thakor-79a2b5343" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="pill-link" href="mailto:thakorgopi1411@gmail.com">✉ Email me</a>
+        <a class="pill-link outline" href="https://www.linkedin.com/in/gopi-thakor-79a2b5343" target="_blank" rel="noopener">in LinkedIn</a>
         <a class="pill-link outline" href="#contact">Ghatlodia, Ahmedabad</a>
       </div>
     </div>
 
     <div class="id-card">
       <span class="status-chip"><span class="status-dot"></span> Available for new work</span>
-      <div class="monogram">GT</div>
+      <div class="portrait-stage">
+        <div class="portrait-orbit" aria-hidden="true"></div>
+        <div class="portrait-frame"><img src="./4.jpg" alt="Thakor Gopi" width="320" height="320" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="portrait-fallback" hidden>GT</span></div>
+        <span class="float-tech tech-one">React.js</span><span class="float-tech tech-two">PHP</span><span class="float-tech tech-three">Laravel</span><span class="float-tech tech-four">JavaScript</span>
+      </div>
       <div class="meta">
         <strong>Frontend Developer</strong>
         react.js · php · laravel
@@ -510,7 +539,7 @@
         <input type="text" name="name" id="f-name" placeholder="Your name">
         <input type="email" name="email" id="f-email" placeholder="Your email">
         <textarea name="message" id="f-message" placeholder="What are you building?"></textarea>
-        <button class="btn-submit" type="submit"  href="thakorgopi1411@gmail.com">Send message</button>
+        <button class="btn-submit" type="submit">Send message</button>
       </form>
     </div>
   </div>
@@ -620,6 +649,29 @@
     msgSuccess.classList.add('show');
     form.reset();
   });
+
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+  }));
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.id-card, .project-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--rx', `${(0.5-(e.clientY-r.top)/r.height)*12}deg`);
+        card.style.setProperty('--ry', `${((e.clientX-r.left)/r.width-0.5)*12}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');
+      });
+    });
+  }
+
 </script>
 
 </body>
